@@ -1,0 +1,18 @@
+# camera eyex eyey eyez targetx targety targetz upx upy upz
+camera -107.26723 101.74333 13.553244 47.0 24.0 1.0 0.44737267 0.89360636 -0.036404107
+# name x y z rx ry rz ux uy uz fx fy fz
+roomDoor1.obj 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 
+# name x y z rx ry rz ux uy uz fx fy fz
+hallDoor.obj 128.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 
+# name x y z rx ry rz ux uy uz fx fy fz
+hallEnd.obj 192.0 0.0 0.0 0.0 0.0 -1.0 0.0 1.0 0.0 1.0 0.0 0.0 scene2.scene
+# name x y z rx ry rz ux uy uz fx fy fz
+torch 64.0 48.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 100
+# name x y z rx ry rz ux uy uz fx fy fz
+coins.obj 32.0 0.0 64.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 
+# name x y z rx ry rz ux uy uz fx fy fz
+coins.obj 32.0 0.0 -32.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 
+# name x y z rx ry rz ux uy uz fx fy fz
+axis 47.0 24.0 1.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 
+# name x y z rx ry rz ux uy uz fx fy fz
+player -48.0 32.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 toon
