@@ -1,16 +1,6 @@
 # Blender 5.2.2 LTS MTL File: 'models.blend'
 # www.blender.org
 
-newmtl Bricks.023
-Ns 250.000000
-Ka 1.000000 1.000000 1.000000
-Ks 0.000000 0.000000 0.000000
-Ke 0.000000 0.000000 0.000000
-Ni 1.500000
-d 1.000000
-illum 1
-map_Kd bricksSymbol.png
-
 newmtl Bricks.024
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
@@ -50,6 +40,16 @@ Ni 1.500000
 d 1.000000
 illum 1
 map_Kd bricks.png
+
+newmtl BricksSymbol.002
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd bricksSymbol.png
 
 newmtl Stone.023
 Ns 250.000000

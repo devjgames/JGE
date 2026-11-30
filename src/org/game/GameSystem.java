@@ -267,6 +267,7 @@ public class GameSystem {
             if(ui.button("play", "PLAY", false, 5)) {
                 if(inDesign) {
                     inDesign = false;
+                    GameState.properties.clear();
                     load(new File(game.getResources().getRoot(), getSceneName()));
                 }
             }
