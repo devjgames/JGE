@@ -4,8 +4,6 @@ import org.game.Game;
 import org.game.KeyFrameMesh;
 import org.game.UIHelper;
 
-import java.io.File;
-
 import org.game.Game.VidMode;
 import org.game.scene.GameSystem;
 
@@ -21,7 +19,7 @@ public class App {
         GameSystem gs = null;
 
         try {
-            gs = new GameSystem(mode, new File("sprites.png"), 16, 10, 12, 15, 4, null,
+            gs = new GameSystem(mode, null,
                 new Tile("coins.obj"),
                 new Tile("corner.obj"),
                 new Tile("door-way.obj"),

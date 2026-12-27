@@ -42,11 +42,6 @@ public class GameSystem {
     private static final int RZ = 9;
     
     private Scene scene;
-    private int fontColumns;
-    private int fontCharW;
-    private int fontCharH;
-    private int fontWhiteX;
-    private int fontWhiteY;
     private Hashtable<String, GameComponent> factories = new Hashtable<>();
     private Vector<Object> components = new Vector<>();
     private Vector<GameComponent> nodeComponents = new Vector<>();
@@ -57,8 +52,6 @@ public class GameSystem {
     private int componentIndex = 0;
     private SpriteRenderer spriteRenderer;
     private SceneRenderer renderer;
-    private File fontFile;
-    private Texture font;
     private Game game;
     private boolean inDesign;
     private UI ui = null;
@@ -80,14 +73,7 @@ public class GameSystem {
     private boolean updateSnap = true;
     private ImagePostProcess process = null;
 
-    public GameSystem(VidMode mode, File fontFile, int fontColumns, int fontCharW, int fontCharH, int fontWhiteX, int fontWhiteY, String playScene, GameComponent ... components) throws Exception {
-        this.fontFile = fontFile;
-        this.fontColumns = fontColumns;
-        this.fontCharW = fontCharW;
-        this.fontCharH = fontCharH;
-        this.fontWhiteX = fontWhiteX;
-        this.fontWhiteY = fontWhiteY;
-
+    public GameSystem(VidMode mode, String playScene, GameComponent ... components) throws Exception {
         for(GameComponent component : components) {
             factories.put(component.toString(), component);
             this.components.add(component);
@@ -169,10 +155,10 @@ public class GameSystem {
 
     private void update() throws Exception {
         int s = game.getScale();
-        int x = 245 * s;
-        int y = 50 * s;
-        int w = game.getFrameWidth() - 255 * s;
-        int h = game.getFrameHeight() - 60 * s;
+        int x = ui.x() * s;
+        int y = ui.y() * s;
+        int w = game.getFrameWidth() - (x + s * 10);
+        int h = game.getFrameHeight()  - (y + s * 10);
 
         if(!inDesign) {
             x = 0;
@@ -315,6 +301,7 @@ public class GameSystem {
                 } catch(NumberFormatException ex) {
                 }
             }
+            ui.moveRightOf("scene.list", 10);
             ui.end(game);
 
             selectedComponent = -2;
@@ -496,9 +483,8 @@ public class GameSystem {
         nodeComponents.clear();
         spriteRenderer = game.getResources().manage(new SpriteRenderer());
         renderer = game.getResources().manage(new SceneRenderer());
-        font = game.getResources().load(fontFile);
         if(ui == null) {
-            ui = new UI(spriteRenderer, font, fontColumns, fontCharW, fontCharH, fontWhiteX, fontWhiteY);
+            ui = new UI(spriteRenderer);
         } else {
             ui.setSpriteRenderer(spriteRenderer);
         }

@@ -59,6 +59,10 @@ public class SpriteRenderer extends Resource {
         }
     }
 
+    public void begin(SpriteFont font) {
+        begin(font.getTexture());
+    }
+
     public void push(int sx, int sy, int sw, int sh, int dx, int dy, int dw, int dh, float r1, float g1, float b1, float a1, float r2, float g2, float b2, float a2, boolean flip) {
         if(texture == null) {
             return;
@@ -136,6 +140,14 @@ public class SpriteRenderer extends Resource {
 
     public void push(String text, int columns, int characterWidth, int characterHeight, int scale, int lineSpacing, int x, int y, Vec4 color1, Vec4 color2) {
         push(text, columns, characterWidth, characterHeight, scale, lineSpacing, x, y, color1.x, color1.y, color1.z, color1.w, color2.x, color2.y, color2.z, color2.w);
+    }
+
+    public void push(String text, SpriteFont font, int scale, int lineSpacing, int x, int y, float r1, float g1, float b1, float a1, float r2, float g2, float b2, float a2) {
+        push(text, font.getColumns(), font.getCharW(), font.getCharH(), scale, lineSpacing, x, y, r1, g1, b1, a1, r2, g2, b2, a2);
+    }
+
+    public void push(String text, SpriteFont font, int scale, int lineSpacing, int x, int y, Vec4 color1, Vec4 color2) {
+        push(text, font.getColumns(), font.getCharW(), font.getCharH(), scale, lineSpacing, x, y, color1, color2);
     }
 
     public void end() throws Exception {

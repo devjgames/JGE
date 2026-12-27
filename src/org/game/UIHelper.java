@@ -1,6 +1,5 @@
 package org.game;
 
-import java.io.File;
 import java.util.Vector;
 
 import org.game.Game.VidMode;
@@ -16,8 +15,7 @@ public class UIHelper {
             game = new Game(248, 250, "Menu", false);
 
             SpriteRenderer renderer = game.getResources().manage(new SpriteRenderer());
-            Texture font = game.getResources().load(new File("sprites.png"));
-            UI ui = new UI(renderer, font, 16, 10, 12, 14, 5);
+            UI ui = new UI(renderer);
             Vector<Object> modes = game.getPrimaryMonitorVideoModes();
             int selectedIndex = -1;
             int index = -1;

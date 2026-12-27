@@ -1,5 +1,6 @@
 package org.game;
 
+import java.io.File;
 import java.util.Hashtable;
 import java.util.Vector;
 
@@ -28,17 +29,20 @@ public class UI {
     private int maxH = 0;
     private UI me;
 
-    public UI(SpriteRenderer spriteRenderer, Texture font, int columns, int charW, int charH, int whiteX, int whiteY) {
+    public UI(SpriteRenderer spriteRenderer) throws Exception {
         me = this;
 
+        SpriteFont sf = Game.getInstance().getResources().load(new File("ui.font"));
+
         this.spriteRenderer = spriteRenderer;
-        this.font = font;
+        this.font = sf.getTexture();
+        this.columns = sf.getColumns();
+        this.charW = sf.getCharW();
+        this.charH = sf.getCharH();
+        this.whiteX = sf.getWhiteX();
+        this.whiteY = sf.getWhiteY();
+
         this.scale = Game.getInstance().getScale();
-        this.columns = columns;
-        this.charW = charW;
-        this.charH = charH;
-        this.whiteX = whiteX;
-        this.whiteY = whiteY;
 
         GLFW.glfwSetCharCallback(Game.getInstance().getWindow(), new GLFWCharCallbackI() {
 
@@ -68,19 +72,22 @@ public class UI {
         });
     }
 
+    public int x() {
+        return x;
+    }
+
+    public int y() {
+        return y;
+    }
+
     UIControl getFocus() {
         return focus;
     }
 
-    public void setFont(Texture font) {
-        if(font != null) {
-            this.font = font;
-        }
-    }
-
-    public void setSpriteRenderer(SpriteRenderer spriteRenderer) {
+    public void setSpriteRenderer(SpriteRenderer spriteRenderer) throws Exception {
         if(spriteRenderer != null) {
             this.spriteRenderer = spriteRenderer;
+            this.font = ((SpriteFont)Game.getInstance().getResources().load(new File("ui.font"))).getTexture();
         }
     }
 

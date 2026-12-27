@@ -1,0 +1,6 @@
+texture ui.png
+columns 16
+charW 10
+charH 12
+whiteX 15
+whiteY 4

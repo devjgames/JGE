@@ -58,6 +58,8 @@ public class ResourceManager extends Resource {
                 keyedResources.put(file, MeshLoader.load(file));
             } else if(extension.equals(".wav")) {
                 keyedResources.put(file, new SoundEngine.Sound(file));
+            } else if(extension.equals(".font")) {
+                keyedResources.put(file, new SpriteFont(file));
             } else {
                 T resource = null;
 

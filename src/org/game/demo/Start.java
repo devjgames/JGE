@@ -3,8 +3,8 @@ package org.game.demo;
 import java.io.File;
 
 import org.game.Game;
+import org.game.SpriteFont;
 import org.game.SpriteRenderer;
-import org.game.Texture;
 import org.game.scene.GameComponent;
 import org.game.scene.GameSystem;
 import org.game.scene.MeshRenderable;
@@ -50,11 +50,11 @@ public class Start extends GameComponent {
         int s = game.getScale();
         int w = game.getFrameWidth();
         int h = game.getFrameHeight();
-        Texture font = game.getResources().load(new File("sprites.png"));
+        SpriteFont font = game.getResources().load(new File("ui.font"));
 
         renderer.begin(font);
         renderer.push(
-            "click to start", 16, 10, 12, 
+            "click to start", font,
             s * 2, 0, w / 2 - 7 * 10 * s * 2, h / 2 - 6 * s * 2, 
             1, 1, 1, 1, 1, 1, 1, 1
         );

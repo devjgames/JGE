@@ -7,8 +7,8 @@ import org.game.CameraHelper;
 import org.game.Collider;
 import org.game.Game;
 import org.game.Resource;
+import org.game.SpriteFont;
 import org.game.SpriteRenderer;
-import org.game.Texture;
 import org.game.Vec3;
 import org.game.scene.GameComponent;
 import org.game.scene.GameSystem;
@@ -82,7 +82,7 @@ public class Player extends GameComponent {
         Game game = Game.getInstance();
         int s = game.getScale();
         BasicRenderer basicRenderer = gs.getRenderer();
-        Texture font = game.getResources().load(new File("sprites.png"));
+        SpriteFont font = (SpriteFont)game.getResources().load(new File("ui.font"));
 
         renderer.begin(font);
         renderer.push( 
@@ -90,7 +90,7 @@ public class Player extends GameComponent {
             "RES = " + Resource.getInstances() + "\n" +
             "TRI = " + basicRenderer.getTrianglesRendered() + "\n" +
             "TST = " + collider.getTested(),
-            16, 10, 12, s * 2, 5, x + 10 * s, y + 10 * s, 
+            font, s * 2, 5, x + 10 * s, y + 10 * s, 
             1, 1, 0, 1, 1, 0.5f, 0, 1
         );
         renderer.end();
