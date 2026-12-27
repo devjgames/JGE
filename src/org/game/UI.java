@@ -80,6 +80,10 @@ public class UI {
         return y;
     }
 
+    public int maxH() {
+        return maxH;
+    }
+
     UIControl getFocus() {
         return focus;
     }

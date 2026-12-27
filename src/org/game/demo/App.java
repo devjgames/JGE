@@ -19,7 +19,7 @@ public class App {
         GameSystem gs = null;
 
         try {
-            gs = new GameSystem(mode, null,
+            gs = new GameSystem(mode, 23, 1000, 550, true, null,
                 new Tile("coins.obj"),
                 new Tile("corner.obj"),
                 new Tile("door-way.obj"),

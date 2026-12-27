@@ -72,14 +72,17 @@ public class GameSystem {
     private boolean updateValue = true;
     private boolean updateSnap = true;
     private ImagePostProcess process = null;
+    private int listColumns;
 
-    public GameSystem(VidMode mode, String playScene, GameComponent ... components) throws Exception {
+    public GameSystem(VidMode mode, int listColumns, int width, int height, boolean resizable, String playScene, GameComponent ... components) throws Exception {
+        this.listColumns = listColumns;
+
         for(GameComponent component : components) {
             factories.put(component.toString(), component);
             this.components.add(component);
         }
 
-        game = new Game(1000, 550, "JGE", true);
+        game = new Game(width, height, "JGE", resizable);
         editable = playScene != null;
 
         if(mode != null) {
@@ -222,7 +225,7 @@ public class GameSystem {
                 ui.label("sel.label", nodeComponents.get(sel).toString(), 50, 20);
             }
             ui.addRow(10);
-            int index = ui.list("scene.list", scenes, 4, 20, selectedScene, 0);
+            int index = ui.list("scene.list", scenes, 4, listColumns, selectedScene, 0);
             if(index != sceneIndex) {
                 sceneIndex = index;
                 if(index != -1) {
@@ -230,7 +233,7 @@ public class GameSystem {
                 }
             }
             ui.addRow(5);
-            componentIndex = ui.list("component.list", components, 5, 20, selectedComponent, 0);
+            componentIndex = ui.list("component.list", components, 5, listColumns, selectedComponent, 0);
             ui.addRow(5);
             if(ui.button("init.camera.button", "IC",false, 0)) {
                 scene.eye.set(100, 100, 100);

@@ -1,6 +1,6 @@
 texture ui.png
-columns 16
-charW 10
+columns 100
+charW 8
 charH 12
-whiteX 15
-whiteY 4
+whiteX 10
+whiteY 3

@@ -132,6 +132,10 @@ public class Game {
         return frameHeight[0];
     }
 
+    public void setWindowSize(int width, int height) {
+        GLFW.glfwSetWindowSize(window, width, height);
+    }
+
     public int getScale() {
         return getFrameWidth() / getWindowWidth();
     }
