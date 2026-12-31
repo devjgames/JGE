@@ -5,11 +5,18 @@ import java.util.Vector;
 import org.game.Game.VidMode;
 
 public class UIHelper {
+
+    private static boolean quit = true;
+
+    public static boolean quit() {
+        return quit;
+    }
     
     public static VidMode menu() throws Exception {
         Game game = null;
-        boolean quit = true;
         VidMode mode = null;
+
+        quit = true;
 
         try {
             game = new Game(1, 1, "Menu", false);
@@ -19,7 +26,6 @@ public class UIHelper {
             Vector<Object> modes = game.getPrimaryMonitorVideoModes();
             int selectedIndex = -1;
             int index = -1;
-            boolean sized = false;
 
             while (game.beginFrame()) {
                 int x = 0;
@@ -38,16 +44,15 @@ public class UIHelper {
                     break;
                 }
                 ui.addRow(5);
-                ui.label("mode.label", (index == -1) ? "" : modes.get(index).toString(), 20, 0);
+                if(index != -1) {
+                    ui.label("mode.label", modes.get(index).toString(), 20, 0);
+                }
+                ui.addRow(0);
                 ui.end(game);
                 game.endFrame();
 
                 selectedIndex = -2;
-
-                if(!sized) {
-                    sized = true;
-                    game.setWindowSize(x + 10, ui.y() + ui.maxH() + 10);
-                }
+                game.setWindowSize(x + 10, ui.y() + 10);
             }
 
             if(index != -1) {
@@ -58,9 +63,6 @@ public class UIHelper {
             if(game != null) {
                 game.destroy();
             }
-        }
-        if(quit) {
-            System.exit(0);
         }
         return mode;
     }

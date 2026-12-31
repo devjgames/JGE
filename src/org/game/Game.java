@@ -133,7 +133,11 @@ public class Game {
     }
 
     public void setWindowSize(int width, int height) {
-        GLFW.glfwSetWindowSize(window, width, height);
+        if(width != getWindowWidth() || height != getWindowHeight()) {
+            if(width > 1 && height > 1) {
+                GLFW.glfwSetWindowSize(window, width, height);
+            }
+        }
     }
 
     public int getScale() {

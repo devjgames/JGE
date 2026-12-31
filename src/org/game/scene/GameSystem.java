@@ -21,7 +21,6 @@ import org.game.Texture;
 import org.game.UI;
 import org.game.UIColors;
 import org.game.Vec3;
-import org.game.Game.VidMode;
 
 public class GameSystem {
 
@@ -74,19 +73,13 @@ public class GameSystem {
     private ImagePostProcess process = null;
     private int listColumns;
 
-    public GameSystem(VidMode mode, int listColumns, int width, int height, boolean resizable, String playScene, GameComponent ... components) throws Exception {
+    public GameSystem(Game game, int listColumns, String playScene, GameComponent ... components) throws Exception {
         this.listColumns = listColumns;
+        this.game = game;
 
         for(GameComponent component : components) {
             factories.put(component.toString(), component);
             this.components.add(component);
-        }
-
-        game = new Game(width, height, "JGE", resizable);
-        editable = playScene != null;
-
-        if(mode != null) {
-            game.setWindowMonitor(mode);
         }
 
         File[] files = game.getResources().getRoot().listFiles();
@@ -150,10 +143,6 @@ public class GameSystem {
                 break;
             }
         }
-    }
-
-    public void destroy() throws Exception {
-        game.destroy();
     }
 
     private void update() throws Exception {
@@ -463,7 +452,11 @@ public class GameSystem {
     }
 
     private void save(File sceneFile) throws Exception {
-        String text = "";
+        String text = 
+            "camera " + 
+            scene.eye.x + " " + scene.eye.y + " " + scene.eye.z + " " +
+            scene.target.x + " " + scene.target.y + " " + scene.target.z + " " +
+            scene.up.x + " " + scene.up.y + " " + scene.up.z + "\n";
 
         for(int i = 0; i != scene.root.getChildCount(); i++) {
             SceneNode node = scene.root.getChild(i);
@@ -512,8 +505,20 @@ public class GameSystem {
             if(!tLine.startsWith("#") && !tLine.isBlank()) {
                 String[] tokens = tLine.split("\\s+");
 
-                if(tokens.length >= 13) {
-                    try {
+                try {
+                    if(tLine.startsWith("camera ")) {
+                        if(tokens.length == 10) {
+                            scene.eye.x = Float.parseFloat(tokens[1]);
+                            scene.eye.y = Float.parseFloat(tokens[2]);
+                            scene.eye.z = Float.parseFloat(tokens[3]);
+                            scene.target.x = Float.parseFloat(tokens[4]);
+                            scene.target.y = Float.parseFloat(tokens[5]);
+                            scene.target.z = Float.parseFloat(tokens[6]);
+                            scene.up.x = Float.parseFloat(tokens[7]);
+                            scene.up.y = Float.parseFloat(tokens[8]);
+                            scene.up.z = Float.parseFloat(tokens[9]);
+                        }
+                    } else if(tokens.length >= 13) {
                         SceneNode node = new SceneNode();
                         GameComponent component = factories.get(tokens[0]);
 
@@ -537,9 +542,9 @@ public class GameSystem {
                         nodeComponents.add(component);
                         scene.root.addChild(node);
                         component.init(this, node);
-                    } catch(Exception ex) {
-                        Log.getInstance().put(0, ex);
                     }
+                } catch(Exception ex) {
+                    Log.getInstance().put(0, ex);
                 }
             }
         }

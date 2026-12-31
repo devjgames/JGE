@@ -82,7 +82,7 @@ public class Player extends GameComponent {
         Game game = Game.getInstance();
         int s = game.getScale();
         BasicRenderer basicRenderer = gs.getRenderer();
-        SpriteFont font = (SpriteFont)game.getResources().load(new File("ui.font"));
+        SpriteFont font = game.getResources().load(new File("ui.font"));
 
         renderer.begin(font);
         renderer.push( 

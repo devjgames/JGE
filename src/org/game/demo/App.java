@@ -16,10 +16,27 @@ public class App {
 
         VidMode mode = UIHelper.menu();
 
-        GameSystem gs = null;
+        if(UIHelper.quit()) {
+            return ;
+        }
+
+        Game game = null;
 
         try {
-            gs = new GameSystem(mode, 23, 1000, 550, true, null,
+            game = new Game(1000, 550, "JGE", true);
+
+            game.getResources().setLoader((file, extension) -> {
+                if(file.isDirectory()) {
+                    return KeyFrameMesh.load(file);
+                }
+                return null;
+            });
+            
+            if(mode != null) {
+                game.setWindowMonitor(mode);
+            }
+            
+            GameSystem gs = new GameSystem(game, 23, null,
                 new Tile("coins.obj"),
                 new Tile("corner.obj"),
                 new Tile("door-way.obj"),
@@ -39,16 +56,10 @@ public class App {
                 new Start(),
                 new Monster()
             );
-            Game.getInstance().getResources().setLoader((file, extension) -> {
-                if(file.isDirectory()) {
-                    return KeyFrameMesh.load(file);
-                }
-                return null;
-            });
             gs.run();
         } finally {
-            if(gs != null) {
-                gs.destroy();
+            if(game != null) {
+                game.destroy();
             }
         }
     }
