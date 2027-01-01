@@ -40,6 +40,7 @@ public class App {
                 new Tile("coins.obj"),
                 new Tile("corner.obj"),
                 new Tile("door-way.obj"),
+                new Tile("door-way-icon.obj"),
                 new Tile("flats.obj"),
                 new Tile("hall-corner.obj"),
                 new Tile("hall-end.obj"),
