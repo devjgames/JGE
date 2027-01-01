@@ -6,7 +6,11 @@ import org.game.BasicRenderer;
 import org.game.CameraHelper;
 import org.game.Collider;
 import org.game.Game;
+import org.game.IOHelper;
+import org.game.Log;
+import org.game.PostProcess;
 import org.game.Resource;
+import org.game.Shader;
 import org.game.SpriteFont;
 import org.game.SpriteRenderer;
 import org.game.Vec3;
@@ -20,10 +24,18 @@ public class Player extends GameComponent {
     private Collider collider = new Collider();
     private Vec3 f = new Vec3();
     private Vec3 d = new Vec3();
+    private PostProcess post;
 
     @Override
     public void init(GameSystem gs, SceneNode node) throws Exception {
         Game game = Game.getInstance();
+
+        post = game.getResources().manage(
+            new PostProcess(new String(
+                IOHelper.readAllBytes(new File(game.getResources().getRoot(), "Toon.glsl"))
+                ), "vTexCoord"
+            )
+        );
 
         if(gs.inDesign()) {
 
@@ -46,6 +58,30 @@ public class Player extends GameComponent {
     
     @Override
     public void update(GameSystem gs, SceneNode node) throws Exception {
+        if(node.value.trim().equals("toon")) {
+            gs.setPostProcess((texture) -> {
+                try {
+                    Shader shader = post.begin(texture, gs.getScene().backgroundColor);
+
+                    shader.set("uColorTex", texture, 0);
+                    shader.set("uTexelSize", 1.0f / texture.width, 1.0f / texture.height);
+                    shader.set("uBands", 26);
+                    shader.set("uBandSoftness", 0.0f);
+                    shader.set("uSaturation", 1.0f);
+                    shader.set("uEdgeWidth", (float)Game.getInstance().getScale());
+                    shader.set("uEdgeThreshold", 0.3f);
+                    shader.set("uOutlineColor", 0, 0, 0);
+
+                    texture = post.end();
+                } catch(Exception ex) {
+                    Log.getInstance().put(0, ex);
+                }
+                return texture;
+            });
+        } else {
+            gs.setPostProcess(null);
+        }
+
         if(gs.inDesign()) {
             return;
         }

@@ -15,15 +15,13 @@ public class Orb extends GameComponent {
         Game game = Game.getInstance();
         
         node.renderable = new MeshRenderable(game.getResources().load(new File("orb.obj")));
-        node.lightingEnabled = false;
+        node.ambientColor.set(0.5f, 0.5f, 0.5f, 1);
         node.warpAmplitude = 2;
         node.warpFrequency = 0.25f;
         node.warpSpeed = 2;
         node.warpEnabled = true;
-
-        node.addChild(new SceneNode());
-        node.getChild(0).isLight = true;
-        node.getChild(0).lightRadius = 100;
-        node.getChild(0).lightColor.set(2, 3, 4, 1);
+        node.isLight = true;
+        node.lightRadius = 100;
+        node.lightColor.set(2, 3, 4, 1);
     }
 }

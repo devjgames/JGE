@@ -475,6 +475,8 @@ public class GameSystem {
     private void load(File sceneFile) throws Exception {
         game.getResources().clear();
 
+        setPostProcess(null);
+
         scene = new Scene(sceneFile.getName());
         nodeComponents.clear();
         spriteRenderer = game.getResources().manage(new SpriteRenderer());
